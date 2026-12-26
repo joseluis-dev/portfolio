@@ -1,0 +1,85 @@
+---
+import { sized } from "../lib/career";
+import type { Lang, Project } from "../lib/content";
+import { techColor } from "../lib/tech";
+import { ui } from "../lib/ui";
+import Icon from "./Icon.astro";
+
+interface Props {
+  projects: Project[];
+  lang: Lang;
+}
+const { projects, lang } = Astro.props;
+const t = ui[lang];
+---
+
+<section id="projects" class="border-t border-line bg-surface">
+  <div class="shell py-20 lg:py-28">
+    <h2 class="mb-10 text-3xl font-semibold tracking-tight lg:text-4xl">{t.projects}</h2>
+    <ul class="space-y-14 lg:space-y-20">
+      {
+        projects.map((project, index) => {
+          const lead = index === 0;
+          return (
+            <li class:list={["grid items-start gap-6", lead ? "lg:grid-cols-[7fr_5fr] lg:gap-12" : "md:grid-cols-[2fr_3fr] md:gap-8 lg:grid-cols-[20rem_1fr]"]}>
+              {project.image && (
+                <img
+                  src={sized(project.image, lead ? 1040 : 640)}
+                  srcset={`${sized(project.image, 640)} 640w, ${sized(project.image, 1040)} 1040w`}
+                  sizes={lead ? "(min-width: 64rem) 42rem, 92vw" : "(min-width: 64rem) 20rem, (min-width: 48rem) 38vw, 92vw"}
+                  alt={`${t.screenshot} ${project.title[lang]}`}
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[16/10] w-full rounded-panel border border-edge bg-bg object-cover object-top"
+                />
+              )}
+              <div>
+                <h3 class:list={["font-semibold tracking-tight", lead ? "text-2xl lg:text-3xl" : "text-xl"]}>
+                  {project.title[lang]}
+                </h3>
+                {project.kind[lang] && <p class="mt-1 text-sm text-fg-2">{project.kind[lang]}</p>}
+                <p class="mt-4 max-w-[65ch] leading-relaxed">{project.description[lang]}</p>
+                {project.skills.length > 0 && (
+                  <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-fg-2">
+                    {project.skills.map((skill) => (
+                      <li class="flex items-center gap-2">
+                        <span
+                          class="size-3 rounded-full border border-edge-strong/40"
+                          style={`background:${techColor(skill) ?? "var(--fg-3)"}`}
+                          aria-hidden="true"
+                        />
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {(project.url || project.repo) && (
+                  <p class="mt-6 flex flex-wrap gap-6 text-sm font-medium">
+                    {project.url && (
+                      <a href={project.url} target="_blank" rel="noopener" class="link inline-flex items-center gap-1.5">
+                        <Icon name="external" />
+                        {t.site}
+                        <span class="sr-only">
+                          : {project.title[lang]} ({t.opensNew})
+                        </span>
+                      </a>
+                    )}
+                    {project.repo && (
+                      <a href={project.repo} target="_blank" rel="noopener" class="link inline-flex items-center gap-1.5">
+                        <Icon name="repo" />
+                        {t.code}
+                        <span class="sr-only">
+                          : {project.title[lang]} ({t.opensNew})
+                        </span>
+                      </a>
+                    )}
+                  </p>
+                )}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>

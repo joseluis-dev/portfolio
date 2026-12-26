@@ -1,0 +1,63 @@
+---
+import { CV_FILES, type Lang, type Portfolio } from "../lib/content";
+import { homePath, ui } from "../lib/ui";
+import Icon from "./Icon.astro";
+
+interface Props {
+  content: Portfolio;
+  lang: Lang;
+}
+const { content, lang } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === "es" ? "en" : "es";
+const sections = [
+  content.experience.length && { id: "experience", label: t.experience, icon: "branch" as const },
+  content.projects.length && { id: "projects", label: t.projects, icon: "repo" as const },
+  { id: "about", label: t.about, icon: "person" as const },
+  { id: "contact", label: t.contact, icon: "email" as const },
+].filter((section) => section !== 0);
+---
+
+<header class="sticky top-0 z-10 border-b border-edge bg-surface">
+  <div class="shell flex flex-wrap items-center gap-x-1 sm:gap-x-2 md:flex-nowrap">
+    <a href={homePath(lang)} class="mr-auto flex h-14 items-center rounded-control text-[0.9375rem] font-medium lg:mr-6">
+      {content.person.name}
+    </a>
+    <nav aria-label={t.menu} class="mr-auto max-md:order-last max-md:-mx-1.5 max-md:w-full max-md:overflow-x-auto max-md:pb-2">
+      <ul class="flex" data-tabs>
+        {
+          sections.map(({ id, label, icon }) => (
+            <li>
+              <a
+                href={`#${id}`}
+                class="tab flex items-center gap-2 rounded-control px-1.5 py-2 text-sm whitespace-nowrap text-fg-2 transition-colors hover:bg-hover hover:text-fg max-md:focus-visible:-outline-offset-2 aria-[current]:text-fg md:px-3"
+              >
+                <span class="hidden lg:block"><Icon name={icon} /></span>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <a
+      href={homePath(other)}
+      hreflang={other}
+      lang={other}
+      class="icon-button w-auto px-2.5 text-sm"
+      aria-label={other === "en" ? "English" : "Español"}
+    >
+      {other.toUpperCase()}
+    </a>
+    <button type="button" class="icon-button" data-theme-toggle aria-label={t.theme}>
+      <span class="hidden in-data-[theme=dark]:block"><Icon name="sun" /></span>
+      <span class="hidden in-data-[theme=light]:block"><Icon name="moon" /></span>
+    </button>
+    <a href={`/${CV_FILES[lang]}`} download class="button ml-1 min-h-9 px-3">
+      <Icon name="download" /><span class="sr-only sm:not-sr-only">{t.downloadCv}</span><span
+        class="sm:hidden"
+        aria-hidden="true">CV</span
+      >
+    </a>
+  </div>
+</header>

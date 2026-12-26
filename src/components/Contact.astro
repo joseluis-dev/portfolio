@@ -1,0 +1,58 @@
+---
+import { CV_FILES, type Lang, type Portfolio } from "../lib/content";
+import { ui } from "../lib/ui";
+import Icon from "./Icon.astro";
+
+interface Props {
+  content: Portfolio;
+  lang: Lang;
+}
+const { content, lang } = Astro.props;
+const { person, contact, links } = content;
+const t = ui[lang];
+const other: Lang = lang === "es" ? "en" : "es";
+---
+
+<section id="contact" class="border-t border-line bg-surface">
+  <div class="shell grid gap-12 py-20 lg:grid-cols-[1fr_20rem] lg:gap-20 lg:py-28">
+    <div>
+      <h2 class="mb-6 text-3xl font-semibold tracking-tight lg:text-4xl">{t.contact}</h2>
+      <p class="max-w-[60ch] text-lg leading-relaxed">{contact[lang]}</p>
+      <p class="mt-10">
+        <a
+          href={`mailto:${person.email}`}
+          class="text-[clamp(1.5rem,4.6vw,3rem)] font-semibold tracking-tight break-words text-link underline decoration-link/40 decoration-1 underline-offset-[0.2em] transition-colors hover:decoration-link"
+          >{person.email}</a
+        >
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href={`/${CV_FILES[lang]}`} download class="button button-solid"><Icon name="download" />{t.downloadCv}</a>
+        <a href={`/${CV_FILES[other]}`} download hreflang={other} class="button"><Icon name="file" />{t.otherCv}</a>
+        <button type="button" class="button" data-copy={person.email} data-copied={t.copied} hidden>
+          <Icon name="copy" /><span aria-live="polite">{t.copyEmail}</span>
+        </button>
+      </div>
+    </div>
+    <ul class="self-end border-t border-line">
+      {
+        links.map(({ icon, label, url }) => (
+          <li class="border-b border-line">
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener me"
+              class="group flex items-center gap-3 py-3 text-fg-2 transition-colors hover:text-fg"
+            >
+              <span class="network" data-network={icon}><Icon name={icon} size={18} /></span>
+              {label}
+              <span class="sr-only">({t.opensNew})</span>
+              <span class="ml-auto opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                <Icon name="external" />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

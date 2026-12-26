@@ -1,0 +1,110 @@
+---
+import Icon from "../../components/Icon.astro";
+import Base from "../../layouts/Base.astro";
+import { CV_FILES } from "../../lib/content";
+import { getSnapshot } from "../../server/store";
+
+const { content, revision } = await getSnapshot();
+const data = JSON.stringify({ content, revision }).replaceAll("<", "\\u003c");
+const sections = [
+  ["profile", "Perfil", "person"],
+  ["experience", "Experiencia", "briefcase"],
+  ["projects", "Proyectos", "repo"],
+  ["skills", "Habilidades", "tools"],
+  ["education", "Estudios e intereses", "mortar-board"],
+  ["about", "Acerca de mí", "info"],
+  ["contact", "Contacto y redes", "email"],
+  ["cv", "CV en PDF", "file"],
+  ["json", "JSON", "code"],
+] as const;
+---
+
+<Base title="Administración | Portafolio" description="Administración del portafolio" lang="es">
+  <header class="sticky top-0 z-20 border-b border-edge bg-surface">
+    <div class="flex h-14 items-center gap-1 px-4 lg:px-6">
+      <h1 class="mr-auto truncate text-[0.9375rem] font-medium">Administración</h1>
+      <a href="/" target="_blank" class="button min-h-9 px-3"><Icon name="external" />Ver página</a>
+      <button type="button" class="icon-button" data-theme-toggle aria-label="Cambiar entre tema claro y oscuro">
+        <span class="hidden in-data-[theme=dark]:block"><Icon name="sun" /></span>
+        <span class="hidden in-data-[theme=light]:block"><Icon name="moon" /></span>
+      </button>
+      <form method="post" action="/auth/logout">
+        <button class="icon-button" aria-label={`Cerrar la sesión de ${Astro.locals.admin}`} title={`Cerrar la sesión de ${Astro.locals.admin}`}>
+          <Icon name="sign-out" />
+        </button>
+      </form>
+    </div>
+  </header>
+
+  <div class="md:grid md:grid-cols-[13.5rem_1fr]">
+    <nav aria-label="Secciones" class="sticky top-14 z-10 border-b border-line bg-bg md:h-[calc(100dvh-3.5rem)] md:border-r md:border-b-0">
+      <ul class="flex gap-1 overflow-x-auto p-2 md:flex-col md:p-3" data-nav>
+        {
+          sections.map(([id, label, icon]) => (
+            <li>
+              <a
+                href={`#${id}`}
+                class="group flex items-center gap-2.5 rounded-control px-3 py-2 text-sm whitespace-nowrap text-fg-2 transition-colors hover:bg-hover hover:text-fg aria-[current]:bg-link-soft aria-[current]:font-medium aria-[current]:text-fg"
+              >
+                <span class="group-aria-[current]:text-link"><Icon name={icon} /></span>
+                {label}
+                <span class="counter" data-badge />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <main class="min-w-0 px-4 pt-8 pb-40 lg:px-10" id="main">
+      <div class="max-w-5xl" data-editor></div>
+      <section class="hidden max-w-2xl" data-cv>
+        <h2 class="text-2xl font-semibold tracking-tight outline-none" tabindex="-1">CV en PDF</h2>
+        <p class="mt-3 leading-relaxed text-fg-2">
+          Cada vez que guardas se generan los dos PDF con el diseño de tu CV y sustituyen a los anteriores. No se conserva
+          ninguna versión antigua.
+        </p>
+        <ul class="mt-8 border-t border-line">
+          {
+            (["es", "en"] as const).map((lang) => (
+              <li class="flex flex-wrap items-center gap-3 border-b border-line py-4">
+                <span class="text-danger"><Icon name="file" size={20} /></span>
+                <span class="mr-auto">
+                  <span class="block font-medium">{lang === "es" ? "Español" : "Inglés"}</span>
+                  <span class="text-sm text-fg-2">{CV_FILES[lang]}</span>
+                </span>
+                <a href={`/${CV_FILES[lang]}`} target="_blank" class="button min-h-9 px-3"><Icon name="eye" />Abrir</a>
+                <a href={`/${CV_FILES[lang]}`} download class="button min-h-9 px-3"><Icon name="download" />Descargar</a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-6 text-sm leading-relaxed text-fg-3">
+          El CV usa perfil, titular, experiencia, habilidades, estudios e intereses. Los proyectos y los textos «Acerca de
+          mí», presentación y contacto solo salen en la página.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <div class="fixed inset-x-0 bottom-0 z-20 border-t border-edge bg-surface" data-bar>
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-2.5 px-4 py-3 lg:px-6">
+      <div class="min-w-0 basis-full text-sm sm:mr-auto sm:basis-auto sm:grow" data-status role="status"></div>
+      <label class="flex items-center gap-2 text-sm text-fg-2 max-sm:w-full max-sm:justify-between">
+        Escribo en
+        <select class="field min-h-9 w-auto py-1" data-source>
+          <option value="es">español</option>
+          <option value="en">inglés</option>
+        </select>
+      </label>
+      <button type="button" class="button min-h-9 px-3 max-sm:grow" data-translate><Icon name="translate" />Traducir</button>
+      <button type="button" class="button button-solid min-h-9 px-3 max-sm:grow" data-save>Guardar y publicar</button>
+    </div>
+  </div>
+
+  <script type="application/json" id="initial" is:inline set:html={data} />
+</Base>
+
+<script>
+  import "../../scripts/admin/main";
+</script>

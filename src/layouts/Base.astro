@@ -1,0 +1,28 @@
+---
+import "../styles/global.css";
+import type { Lang } from "../lib/content";
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+}
+const { title, description, lang } = Astro.props;
+const theme = Astro.cookies.get("theme")?.value === "light" ? "light" : "dark";
+---
+
+<!doctype html>
+<html lang={lang} data-theme={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={theme === "light" ? "#ffffff" : "#0d1117"} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/joseIcon.png" />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
