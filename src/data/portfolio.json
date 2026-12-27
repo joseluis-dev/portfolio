@@ -1,0 +1,382 @@
+{
+  "person": {
+    "name": "José Yépez",
+    "fullName": "José Luis Yépez García",
+    "headline": {
+      "es": "Ingeniero de Software - Ingeniero en Telecomunicaciones y Redes",
+      "en": "Software Engineer - Telecommunications and Networking Engineer"
+    },
+    "email": "jl.yg91@gmail.com",
+    "phone": "0998664023",
+    "website": "https://joseluis-dev.vercel.app",
+    "photo": "https://res.cloudinary.com/jl-img-store/image/upload/v1661997827/Portafolio/perfil_yuat2m.jpg"
+  },
+  "intro": {
+    "es": "Soy desarrollador de software con más de 4 años de experiencia. He trabajado en productos de software privados para el sector de las redes y telecomunicaciones, y actualmente trabajo en desarrollo web.",
+    "en": "I’m a software developer with over 4 years of experience. I have worked on private software products for the network and telecommunications sector, and currently work in web development."
+  },
+  "about": [
+    {
+      "es": "Soy un fanático de la tecnología, por lo que elegí una carrera afín, pero no fue hasta que comencé mi carrera profesional que descubrí mi pasión por la programación. Empezó en 2016, creando un software en Arduino para manejar módulos XBee que servirían para un control de acceso inalámbrico.",
+      "en": "I have always been a technology enthusiast, so I chose a related degree, but it was not until I started my professional career that I discovered my passion for programming. It began in 2016, when I wrote Arduino software to drive XBee modules for a wireless access control system."
+    },
+    {
+      "es": "Desde aquel entonces hasta el día de hoy, he podido trabajar en diferentes funcionalidades de software privado para empresas dedicadas a las telecomunicaciones.",
+      "en": "Since then I have worked on a range of private software features for telecommunications companies."
+    },
+    {
+      "es": "Desde 2021 me estoy preparando en el mundo del desarrollo web, ya que he encontrado un gusto especial por crear aplicaciones para resolver problemas en diferentes áreas, adicionales a la de networking.",
+      "en": "Since 2021 I have been training in web development, because I particularly enjoy building applications that solve problems in areas beyond networking."
+    }
+  ],
+  "experience": [
+    {
+      "company": "GAD Municipal de Salcedo",
+      "role": {
+        "es": "Analista de Desarrollo y Mantenimiento de Software",
+        "en": "Software Development and Maintenance Analyst"
+      },
+      "employment": {
+        "es": "Jornada completa",
+        "en": "Full-time"
+      },
+      "start": "2023-09",
+      "end": null,
+      "tasks": [
+        {
+          "es": "Líder técnico del equipo de desarrollo",
+          "en": "Technical Leader of the Development Team"
+        },
+        {
+          "es": "Desarrollo de sistemas para operaciones internas del GAD Municipal de Salcedo, usando ReactJS, SpringBoot y MariaDB.",
+          "en": "Development of systems for the internal operations of the GAD Municipal de Salcedo, using ReactJS, SpringBoot and MariaDB."
+        },
+        {
+          "es": "Administración y mantenimiento de la infraestructura de los entornos de desarrollo y producción.",
+          "en": "Management and maintenance of the infrastructure of development and production environments."
+        },
+        {
+          "es": "Mantenimiento y desarrollo de funcionalidades para las aplicaciones legadas del GAD Municipal de Salcedo, basadas en PHP, JavaScript y MariaDB.",
+          "en": "Maintenance and development of features for the legacy applications of the GAD Municipal de Salcedo, based on PHP, JavaScript and MariaDB."
+        }
+      ]
+    },
+    {
+      "company": "Freelance",
+      "role": {
+        "es": "Profesional Independiente",
+        "en": "Independent Professional"
+      },
+      "employment": {
+        "es": "Jornada parcial",
+        "en": "Part-time"
+      },
+      "start": "2022-06",
+      "end": null,
+      "tasks": [
+        {
+          "es": "Desarrollo de requerimientos y funcionalidades para todo tipo de aplicaciones, usando JavaScript, TypeScript, ReactJS, NodeJS, SpringBoot, Microsoft SQL Server, MariaDB, entre otras tecnologías.",
+          "en": "Development of requirements and features for all kinds of applications, using JavaScript, TypeScript, ReactJS, NodeJS, SpringBoot, Microsoft SQL Server and MariaDB, among other technologies."
+        }
+      ]
+    },
+    {
+      "company": "Netsys S.A.S.",
+      "role": {
+        "es": "Co-Founder / Desarrollador de aplicaciones web",
+        "en": "Co-Founder / Web Application Developer"
+      },
+      "employment": {
+        "es": "",
+        "en": ""
+      },
+      "start": "2020-11",
+      "end": "2023-07",
+      "tasks": [
+        {
+          "es": "Desarrollo de un sistema ERP en servidor privado, para gestión del servicio de internet, usando tecnologías como: ReactJS, NodeJS, Styled Components y MySQL.",
+          "en": "Development of an ERP system on a private server to manage the internet service, using technologies such as ReactJS, NodeJS, Styled Components and MySQL."
+        },
+        {
+          "es": "Creación de la página web de la empresa, usando HTML, CSS y JavaScript alojada en Netlify.",
+          "en": "Creation of the company website, using HTML, CSS and JavaScript, hosted on Netlify."
+        }
+      ]
+    },
+    {
+      "company": "ClickNet S.A.",
+      "role": {
+        "es": "Administrador de Red",
+        "en": "Network Administrator"
+      },
+      "employment": {
+        "es": "",
+        "en": ""
+      },
+      "start": "2018-09",
+      "end": "2020-10",
+      "tasks": [
+        {
+          "es": "Manejo y coordinación de equipos de trabajo.",
+          "en": "Management and coordination of work teams."
+        },
+        {
+          "es": "Administración de infraestructura de red.",
+          "en": "Network infrastructure administration."
+        },
+        {
+          "es": "Creación de scripts para automatización de procesos Mikrotik, usando Python.",
+          "en": "Creation of scripts to automate Mikrotik processes, using Python."
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": {
+        "es": "Tienda Virtual - Demo",
+        "en": "Online Store - Demo"
+      },
+      "kind": {
+        "es": "Proyecto destacado",
+        "en": "Featured project"
+      },
+      "description": {
+        "es": "Aplicación web que consume la API de Google Books y simula el ciclo de compra de libros: añadir al carrito los productos que se desean comprar, ver los libros del carrito, modificarlos y simular su compra.",
+        "en": "Web application that consumes the Google Books API and simulates the book-buying cycle: adding products to the cart, reviewing the books in it, editing them and simulating the purchase."
+      },
+      "skills": [
+        "React",
+        "Tailwind CSS",
+        "React Hook Form",
+        "Zustand",
+        "React Router DOM"
+      ],
+      "image": "https://res.cloudinary.com/jl-img-store/image/upload/v1737847608/Portafolio/Relatos_de_Papel_xb1drz.png",
+      "url": "https://paper-stories.vercel.app/store",
+      "repo": "https://github.com/joseluis-dev/paper-stories"
+    },
+    {
+      "title": {
+        "es": "React Library",
+        "en": "React Library"
+      },
+      "kind": {
+        "es": "Proyecto destacado",
+        "en": "Featured project"
+      },
+      "description": {
+        "es": "Hook sencillo de ventanas emergentes para React, que puede ser adjuntado a cualquier elemento HTML.",
+        "en": "Simple modal window hook for React that can be attached to any HTML element."
+      },
+      "skills": [
+        "ES6",
+        "HTML",
+        "CSS",
+        "TypeScript",
+        "NPM"
+      ],
+      "image": "https://res.cloudinary.com/jl-img-store/image/upload/v1682193849/Portafolio/Easy-Modal-Hook-Image_fzzict.png",
+      "url": "https://www.npmjs.com/package/easy-modal-hook",
+      "repo": "https://github.com/joseluis-dev/easy-modal-hook"
+    },
+    {
+      "title": {
+        "es": "Bonus-Calc",
+        "en": "Bonus-Calc"
+      },
+      "kind": {
+        "es": "Mini app",
+        "en": "Mini app"
+      },
+      "description": {
+        "es": "Aplicación para calcular de manera rápida los beneficios percibidos por los integrantes de un grupo de trabajo, según su participación.",
+        "en": "Application to quickly calculate the benefits received by the members of a work group, based on their participation."
+      },
+      "skills": [
+        "React",
+        "CSS Modules"
+      ],
+      "image": "https://res.cloudinary.com/jl-img-store/image/upload/v1672183121/Portafolio/bonus-calc_xrlj6x.png",
+      "url": "",
+      "repo": ""
+    },
+    {
+      "title": {
+        "es": "Página Web - Netsys S.A.S.",
+        "en": "Website - Netsys S.A.S."
+      },
+      "kind": {
+        "es": "Página web",
+        "en": "Website"
+      },
+      "description": {
+        "es": "Una página web minimalista, diseñada con ES6, HTML y CSS. Se empleó la librería EmailJS para la forma de contacto.",
+        "en": "A minimalist website built with ES6, HTML and CSS. The contact form uses the EmailJS library."
+      },
+      "skills": [
+        "ES6",
+        "HTML",
+        "CSS",
+        "EmailJS",
+        "Netlify"
+      ],
+      "image": "https://res.cloudinary.com/jl-img-store/image/upload/v1661813902/Portafolio/Pagina_Web_uthzam.png",
+      "url": "",
+      "repo": ""
+    }
+  ],
+  "skills": [
+    {
+      "title": {
+        "es": "Lenguajes de Programación",
+        "en": "Programming Languages"
+      },
+      "items": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "PHP",
+        "Java",
+        "MySQL"
+      ]
+    },
+    {
+      "title": {
+        "es": "Librerías y Frameworks",
+        "en": "Libraries and Frameworks"
+      },
+      "items": [
+        "ReactJS",
+        "NodeJS",
+        "NextJS",
+        "Flask",
+        "Spring Boot",
+        "Express",
+        "NextUI",
+        "Tailwindcss",
+        "Shad-cn"
+      ]
+    },
+    {
+      "title": {
+        "es": "Plataformas y Herramientas",
+        "en": "Platforms and Tools"
+      },
+      "items": [
+        "Git",
+        "Github",
+        "Netlify",
+        "Heroku",
+        "Cloudinary",
+        "Vercel"
+      ]
+    },
+    {
+      "title": {
+        "es": "Social",
+        "en": "Soft Skills"
+      },
+      "items": [
+        {
+          "es": "Trabajo en equipo",
+          "en": "Teamwork"
+        },
+        {
+          "es": "responsabilidad",
+          "en": "responsibility"
+        },
+        {
+          "es": "compromiso",
+          "en": "commitment"
+        },
+        {
+          "es": "manejo de recursos humanos",
+          "en": "people management"
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "ESPOCH",
+      "degree": {
+        "es": "Ingeniería en Telecomunicaciones y Redes",
+        "en": "Telecommunications and Networks Engineering"
+      },
+      "note": {
+        "es": "",
+        "en": ""
+      }
+    },
+    {
+      "institution": "UNIR",
+      "degree": {
+        "es": "Máster Universitario en Ingeniería de Software y Sistemas informáticos",
+        "en": "Master's Degree in Software Engineering and Computer Systems"
+      },
+      "note": {
+        "es": "",
+        "en": ""
+      }
+    },
+    {
+      "institution": "CCNA",
+      "degree": {
+        "es": "Diseño y Administración de Redes CISCO",
+        "en": "CISCO Network Design and Administration"
+      },
+      "note": {
+        "es": "",
+        "en": ""
+      }
+    }
+  ],
+  "interests": [
+    {
+      "es": "Artes Marciales",
+      "en": "Martial Arts"
+    },
+    {
+      "es": "Videojuegos",
+      "en": "Video Games"
+    },
+    {
+      "es": "Desarrollo de Software",
+      "en": "Software Development"
+    }
+  ],
+  "contact": {
+    "es": "Trato de mantenerme al día con los avances de la tecnología y estoy en constante preparación como Ingeniero de Software, para ofrecer el mayor valor que me sea posible. Si estás interesado en trabajar conmigo, contáctame.",
+    "en": "I keep up with advances in technology and train constantly as a Software Engineer, to offer as much value as I can. If you are interested in working with me, get in touch."
+  },
+  "links": [
+    {
+      "icon": "github",
+      "label": "GitHub",
+      "url": "https://github.com/joseluis-dev"
+    },
+    {
+      "icon": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/jose-yepez-garc%C3%ADa"
+    },
+    {
+      "icon": "whatsapp",
+      "label": "WhatsApp",
+      "url": "https://walink.co/de4368"
+    },
+    {
+      "icon": "telegram",
+      "label": "Telegram",
+      "url": "https://t.me/josseyepez"
+    },
+    {
+      "icon": "facebook",
+      "label": "Facebook",
+      "url": "https://www.facebook.com/Pepe.Lucho.yepez"
+    }
+  ]
+}

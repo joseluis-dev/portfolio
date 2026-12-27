@@ -1,0 +1,53 @@
+---
+import { overlap, toBranches } from "../lib/career";
+import { formatPeriod, type Job, type Lang } from "../lib/content";
+import { ui } from "../lib/ui";
+import Icon from "./Icon.astro";
+
+interface Props {
+  jobs: Job[];
+  lang: Lang;
+}
+const { jobs, lang } = Astro.props;
+const t = ui[lang];
+const branches = toBranches(jobs);
+---
+
+<section id="experience" class="shell py-20 lg:py-28">
+  <h2 class="mb-10 text-3xl font-semibold tracking-tight lg:text-4xl">{t.experience}</h2>
+  <ol class="border-t border-line">
+    {
+      branches.map((branch) => {
+        const { job, index, active } = branch;
+        const parallel = branches.filter((other) => overlap(branch, other)).map((other) => other.job.company);
+        return (
+          <li id={`job-${index}`} class="border-b border-line py-8 md:grid md:grid-cols-[15rem_1fr] md:gap-8 lg:grid-cols-[20rem_1fr] lg:py-10">
+            <div class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 md:mb-0 md:flex-col md:items-start">
+              <p class="font-mono text-sm text-fg-2 tabular-nums">{formatPeriod(job, lang)}</p>
+              <p class:list={["state", active ? "bg-go" : "bg-done"]}>
+                <Icon name={active ? "branch" : "merge"} />
+                {active ? t.active : t.finished}
+              </p>
+            </div>
+            <div>
+              <h3 class="text-xl font-semibold tracking-tight">{job.company}</h3>
+              <p class="mt-1 text-fg-2">
+                {[job.role[lang], job.employment[lang]].filter(Boolean).join(" · ")}
+              </p>
+              <ul class="mt-5 max-w-[70ch] space-y-3 leading-relaxed">
+                {job.tasks.map((task) => (
+                  <li>{task[lang]}</li>
+                ))}
+              </ul>
+              {parallel.length > 0 && (
+                <p class="mt-5 text-sm text-fg-3">
+                  {t.parallel} {new Intl.ListFormat(lang).format(parallel)}
+                </p>
+              )}
+            </div>
+          </li>
+        );
+      })
+    }
+  </ol>
+</section>

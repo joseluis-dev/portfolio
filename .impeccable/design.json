@@ -1,0 +1,1257 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T22:43:48+00:00",
+  "title": "Design System: Portafolio de José Yépez",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Fondo",
+        "canonical": "#0d1117",
+        "tonalRamp": [
+          "#0b0e14",
+          "#1c2431",
+          "#324158",
+          "#4a6082",
+          "#6983aa",
+          "#97a9c4",
+          "#c4cfde",
+          "#eff2f6"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Superficie",
+        "canonical": "#151b23",
+        "tonalRamp": [
+          "#0b0f13",
+          "#1d2530",
+          "#344256",
+          "#4d6280",
+          "#6c86a7",
+          "#99aac2",
+          "#c6cfdd",
+          "#eff2f5"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Paso del cursor",
+        "canonical": "#1f2630",
+        "tonalRamp": [
+          "#0c0f13",
+          "#1e252e",
+          "#364254",
+          "#50627c",
+          "#7085a3",
+          "#9caabf",
+          "#c7cfdb",
+          "#f0f2f5"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Relieve",
+        "canonical": "#262c36",
+        "tonalRamp": [
+          "#0d0f12",
+          "#20252d",
+          "#394251",
+          "#546278",
+          "#75859e",
+          "#9faabc",
+          "#c9cfd9",
+          "#f0f2f4"
+        ]
+      },
+      "input": {
+        "role": "neutral",
+        "displayName": "Hueco",
+        "canonical": "#010409",
+        "tonalRamp": [
+          "#030c1c",
+          "#081f45",
+          "#0e377c",
+          "#1452b8",
+          "#2c72e8",
+          "#6c9def",
+          "#acc8f6",
+          "#e8f0fc"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Línea",
+        "canonical": "#2a313c",
+        "tonalRamp": [
+          "#0d0f12",
+          "#1f252d",
+          "#394251",
+          "#546278",
+          "#75859e",
+          "#9faabc",
+          "#c9cfd9",
+          "#f0f2f4"
+        ]
+      },
+      "edge": {
+        "role": "neutral",
+        "displayName": "Borde",
+        "canonical": "#3d444d",
+        "tonalRamp": [
+          "#0e0f11",
+          "#22262b",
+          "#3d444d",
+          "#5a6572",
+          "#7c8897",
+          "#a4acb7",
+          "#ccd0d6",
+          "#f1f2f4"
+        ]
+      },
+      "edge-strong": {
+        "role": "neutral",
+        "displayName": "Borde fuerte",
+        "canonical": "#656c76",
+        "tonalRamp": [
+          "#0e0f10",
+          "#232629",
+          "#40444a",
+          "#5e656e",
+          "#818893",
+          "#a7acb4",
+          "#ced0d5",
+          "#f1f2f3"
+        ]
+      },
+      "fg": {
+        "role": "neutral",
+        "displayName": "Texto",
+        "canonical": "#f0f6fc",
+        "tonalRamp": [
+          "#050f1a",
+          "#0d2640",
+          "#174573",
+          "#2266aa",
+          "#3b8ad8",
+          "#77ade4",
+          "#b2d1f0",
+          "#eaf2fb"
+        ]
+      },
+      "fg-2": {
+        "role": "neutral",
+        "displayName": "Texto secundario",
+        "canonical": "#9198a1",
+        "tonalRamp": [
+          "#0e0f10",
+          "#232629",
+          "#3f444a",
+          "#5e656e",
+          "#818993",
+          "#a7adb4",
+          "#cdd1d5",
+          "#f1f2f3"
+        ]
+      },
+      "fg-3": {
+        "role": "neutral",
+        "displayName": "Texto terciario",
+        "canonical": "#868e98",
+        "tonalRamp": [
+          "#0e0f11",
+          "#232629",
+          "#3f444a",
+          "#5e656e",
+          "#808993",
+          "#a7adb4",
+          "#cdd1d5",
+          "#f1f2f3"
+        ]
+      },
+      "go": {
+        "role": "primary",
+        "displayName": "Verde de acción",
+        "canonical": "#238636",
+        "tonalRamp": [
+          "#06180a",
+          "#103d18",
+          "#1d6d2c",
+          "#2aa241",
+          "#45ce5f",
+          "#7edd90",
+          "#b6ecc1",
+          "#ebfaee"
+        ]
+      },
+      "go-hover": {
+        "role": "primary",
+        "displayName": "Verde de acción al pasar el puntero",
+        "canonical": "#1d7a30",
+        "tonalRamp": [
+          "#06190a",
+          "#0f3e18",
+          "#1a6f2c",
+          "#27a541",
+          "#41d25f",
+          "#7be090",
+          "#b5edc0",
+          "#eafaee"
+        ]
+      },
+      "act": {
+        "role": "primary",
+        "displayName": "Azul de acción",
+        "canonical": "#1f6feb",
+        "tonalRamp": [
+          "#030d1c",
+          "#061f46",
+          "#0b387e",
+          "#1154bb",
+          "#2875ec",
+          "#699ff2",
+          "#abc9f7",
+          "#e8f0fd"
+        ]
+      },
+      "act-hover": {
+        "role": "primary",
+        "displayName": "Azul de acción al pasar el puntero",
+        "canonical": "#1a60cf",
+        "tonalRamp": [
+          "#030d1b",
+          "#092044",
+          "#0f397a",
+          "#1754b5",
+          "#2f75e5",
+          "#6e9fed",
+          "#adc9f5",
+          "#e8f0fc"
+        ]
+      },
+      "done": {
+        "role": "tertiary",
+        "displayName": "Morado sólido",
+        "canonical": "#8957e5",
+        "tonalRamp": [
+          "#0c041a",
+          "#1e0a42",
+          "#361277",
+          "#501bb1",
+          "#7034e0",
+          "#9c72e9",
+          "#c7b0f3",
+          "#efe9fc"
+        ]
+      },
+      "on-solid": {
+        "role": "primary",
+        "displayName": "Texto sobre sólido",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0f0f0f",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#8a8a8a",
+          "#adadad",
+          "#d1d1d1",
+          "#f2f2f2"
+        ]
+      },
+      "link": {
+        "role": "secondary",
+        "displayName": "Azul enlace",
+        "canonical": "#4493f8",
+        "tonalRamp": [
+          "#010e1d",
+          "#03224a",
+          "#053d85",
+          "#075ac5",
+          "#1d7cf7",
+          "#62a4f9",
+          "#a7ccfc",
+          "#e6f1fe"
+        ]
+      },
+      "open": {
+        "role": "tertiary",
+        "displayName": "Verde activo",
+        "canonical": "#3fb950",
+        "tonalRamp": [
+          "#08170a",
+          "#133919",
+          "#23672c",
+          "#349842",
+          "#50c360",
+          "#85d690",
+          "#bbe8c1",
+          "#ecf9ee"
+        ]
+      },
+      "merged": {
+        "role": "tertiary",
+        "displayName": "Morado fusionado",
+        "canonical": "#ab7df8",
+        "tonalRamp": [
+          "#0c021d",
+          "#1e0449",
+          "#350783",
+          "#4f0ac2",
+          "#6f20f3",
+          "#9b64f7",
+          "#c7a8fa",
+          "#efe7fe"
+        ]
+      },
+      "wait": {
+        "role": "tertiary",
+        "displayName": "Ámbar pendiente",
+        "canonical": "#d29922",
+        "tonalRamp": [
+          "#1a1304",
+          "#42300b",
+          "#775613",
+          "#b0801c",
+          "#dea835",
+          "#e8c273",
+          "#f2ddb0",
+          "#fbf5e9"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Rojo error",
+        "canonical": "#f85149",
+        "tonalRamp": [
+          "#1d0201",
+          "#4a0603",
+          "#850b05",
+          "#c41008",
+          "#f6271d",
+          "#f96962",
+          "#fcaaa7",
+          "#fee8e6"
+        ]
+      },
+      "pink": {
+        "role": "tertiary",
+        "displayName": "Rosa",
+        "canonical": "#db61a2",
+        "tonalRamp": [
+          "#190610",
+          "#3e0e28",
+          "#701a48",
+          "#a6266a",
+          "#d3408f",
+          "#e17ab1",
+          "#eeb4d3",
+          "#faeaf3"
+        ]
+      },
+      "tab": {
+        "role": "secondary",
+        "displayName": "Naranja de pestaña",
+        "canonical": "#f78166",
+        "tonalRamp": [
+          "#1d0702",
+          "#491104",
+          "#831e07",
+          "#c22c0a",
+          "#f34720",
+          "#f77f64",
+          "#fab7a8",
+          "#feebe7"
+        ]
+      },
+      "link-soft": {
+        "role": "secondary",
+        "displayName": "Azul suave",
+        "canonical": "#121d2f",
+        "tonalRamp": [
+          "#080e16",
+          "#152237",
+          "#263d64",
+          "#385b94",
+          "#557dbe",
+          "#89a5d2",
+          "#bdcce6",
+          "#edf1f8"
+        ]
+      },
+      "open-soft": {
+        "role": "tertiary",
+        "displayName": "Verde suave",
+        "canonical": "#12261e",
+        "tonalRamp": [
+          "#0a1510",
+          "#193429",
+          "#2c5d4a",
+          "#428a6d",
+          "#60b492",
+          "#90cbb3",
+          "#c1e1d4",
+          "#eef7f3"
+        ]
+      },
+      "merged-soft": {
+        "role": "tertiary",
+        "displayName": "Morado suave",
+        "canonical": "#211e35",
+        "tonalRamp": [
+          "#0c0b14",
+          "#1e1c31",
+          "#373258",
+          "#514a82",
+          "#7269aa",
+          "#9d97c4",
+          "#c8c4de",
+          "#f0eff6"
+        ]
+      },
+      "wait-soft": {
+        "role": "tertiary",
+        "displayName": "Ámbar suave",
+        "canonical": "#272115",
+        "tonalRamp": [
+          "#14110b",
+          "#322a1b",
+          "#5a4c30",
+          "#857047",
+          "#ad9567",
+          "#c6b695",
+          "#dfd6c3",
+          "#f6f4ee"
+        ]
+      },
+      "danger-soft": {
+        "role": "tertiary",
+        "displayName": "Rojo suave",
+        "canonical": "#25171c",
+        "tonalRamp": [
+          "#130c0e",
+          "#2f1d24",
+          "#553540",
+          "#7e4e5f",
+          "#a56e82",
+          "#c09aa8",
+          "#dcc6ce",
+          "#f5eff1"
+        ]
+      },
+      "pink-soft": {
+        "role": "tertiary",
+        "displayName": "Rosa suave",
+        "canonical": "#251a26",
+        "tonalRamp": [
+          "#120c12",
+          "#2c1f2d",
+          "#503852",
+          "#765379",
+          "#9c74a0",
+          "#ba9ebd",
+          "#d8c8da",
+          "#f4f0f5"
+        ]
+      },
+      "selection": {
+        "role": "neutral",
+        "displayName": "Selección",
+        "canonical": "#1f4378",
+        "tonalRamp": [
+          "#060e18",
+          "#10223d",
+          "#1c3d6d",
+          "#2a5ba2",
+          "#457ccf",
+          "#7da4dd",
+          "#b6ccec",
+          "#ebf1fa"
+        ]
+      },
+      "code-key": {
+        "role": "secondary",
+        "displayName": "Clave de JSON",
+        "canonical": "#7ee787",
+        "tonalRamp": [
+          "#051a07",
+          "#0c4010",
+          "#16741e",
+          "#20ac2c",
+          "#39da47",
+          "#75e57f",
+          "#b2f1b7",
+          "#e9fbeb"
+        ]
+      },
+      "code-string": {
+        "role": "secondary",
+        "displayName": "Cadena de JSON",
+        "canonical": "#a5d6ff",
+        "tonalRamp": [
+          "#00111f",
+          "#002a4c",
+          "#004b8a",
+          "#006fcc",
+          "#1494ff",
+          "#5cb5ff",
+          "#a3d5ff",
+          "#e5f3ff"
+        ]
+      },
+      "code-constant": {
+        "role": "secondary",
+        "displayName": "Constante de JSON",
+        "canonical": "#79c0ff",
+        "tonalRamp": [
+          "#00101f",
+          "#00294c",
+          "#00498a",
+          "#006ccc",
+          "#1491ff",
+          "#5cb2ff",
+          "#a3d4ff",
+          "#e5f3ff"
+        ]
+      },
+      "bg-light": {
+        "role": "neutral",
+        "displayName": "Fondo (tema claro)",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0f0f0f",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#8a8a8a",
+          "#adadad",
+          "#d1d1d1",
+          "#f2f2f2"
+        ]
+      },
+      "surface-light": {
+        "role": "neutral",
+        "displayName": "Superficie (tema claro)",
+        "canonical": "#f6f8fa",
+        "tonalRamp": [
+          "#0b0f14",
+          "#1b2631",
+          "#314559",
+          "#496683",
+          "#688aab",
+          "#96adc5",
+          "#c4d1de",
+          "#eff2f6"
+        ]
+      },
+      "hover-light": {
+        "role": "neutral",
+        "displayName": "Paso del cursor (tema claro)",
+        "canonical": "#eff2f5",
+        "tonalRamp": [
+          "#0c0f13",
+          "#1d262f",
+          "#354555",
+          "#4e667e",
+          "#6f8aa5",
+          "#9badc0",
+          "#c7d1dc",
+          "#eff2f5"
+        ]
+      },
+      "raised-light": {
+        "role": "neutral",
+        "displayName": "Relieve (tema claro)",
+        "canonical": "#e6eaef",
+        "tonalRamp": [
+          "#0c0f13",
+          "#1e252f",
+          "#364354",
+          "#50647c",
+          "#7087a3",
+          "#9babbf",
+          "#c7d0db",
+          "#eff2f5"
+        ]
+      },
+      "input-light": {
+        "role": "neutral",
+        "displayName": "Hueco (tema claro)",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0f0f0f",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#8a8a8a",
+          "#adadad",
+          "#d1d1d1",
+          "#f2f2f2"
+        ]
+      },
+      "line-light": {
+        "role": "neutral",
+        "displayName": "Línea (tema claro)",
+        "canonical": "#dde3e9",
+        "tonalRamp": [
+          "#0c0f13",
+          "#1e262e",
+          "#364554",
+          "#50667c",
+          "#718aa3",
+          "#9cadbf",
+          "#c7d1db",
+          "#f0f2f5"
+        ]
+      },
+      "edge-light": {
+        "role": "neutral",
+        "displayName": "Borde (tema claro)",
+        "canonical": "#d1d9e0",
+        "tonalRamp": [
+          "#0c0f12",
+          "#1f272e",
+          "#374652",
+          "#52677a",
+          "#738ba1",
+          "#9eaebd",
+          "#c8d2da",
+          "#f0f2f5"
+        ]
+      },
+      "edge-strong-light": {
+        "role": "neutral",
+        "displayName": "Borde fuerte (tema claro)",
+        "canonical": "#818b98",
+        "tonalRamp": [
+          "#0e0f11",
+          "#22262a",
+          "#3e444c",
+          "#5c6570",
+          "#7e8895",
+          "#a5acb6",
+          "#ccd0d6",
+          "#f1f2f4"
+        ]
+      },
+      "fg-light": {
+        "role": "neutral",
+        "displayName": "Texto (tema claro)",
+        "canonical": "#1f2328",
+        "tonalRamp": [
+          "#0d0f11",
+          "#21262b",
+          "#3c444e",
+          "#596573",
+          "#7b8899",
+          "#a3acb8",
+          "#cbd0d7",
+          "#f1f2f4"
+        ]
+      },
+      "fg-2-light": {
+        "role": "neutral",
+        "displayName": "Texto secundario (tema claro)",
+        "canonical": "#59636e",
+        "tonalRamp": [
+          "#0e0f11",
+          "#22262a",
+          "#3e454c",
+          "#5b6571",
+          "#7d8996",
+          "#a5adb6",
+          "#ccd1d6",
+          "#f1f2f4"
+        ]
+      },
+      "fg-3-light": {
+        "role": "neutral",
+        "displayName": "Texto terciario (tema claro)",
+        "canonical": "#636c76",
+        "tonalRamp": [
+          "#0e0f11",
+          "#23262a",
+          "#3f454b",
+          "#5d666f",
+          "#7f8994",
+          "#a6adb5",
+          "#cdd1d5",
+          "#f1f2f3"
+        ]
+      },
+      "go-light": {
+        "role": "primary",
+        "displayName": "Verde de acción (tema claro)",
+        "canonical": "#1f883d",
+        "tonalRamp": [
+          "#06190b",
+          "#0e3e1c",
+          "#1a7032",
+          "#26a64b",
+          "#40d36a",
+          "#7ae197",
+          "#b4eec5",
+          "#eafaef"
+        ]
+      },
+      "go-hover-light": {
+        "role": "primary",
+        "displayName": "Verde de acción al pasar el puntero (tema claro)",
+        "canonical": "#1a7f37",
+        "tonalRamp": [
+          "#05190b",
+          "#0d401c",
+          "#177232",
+          "#23a949",
+          "#3cd769",
+          "#78e396",
+          "#b3efc4",
+          "#eafbef"
+        ]
+      },
+      "act-light": {
+        "role": "primary",
+        "displayName": "Azul de acción (tema claro)",
+        "canonical": "#0969da",
+        "tonalRamp": [
+          "#010e1d",
+          "#032349",
+          "#054084",
+          "#085ec4",
+          "#1e81f6",
+          "#62a7f9",
+          "#a7cefb",
+          "#e7f1fe"
+        ]
+      },
+      "act-hover-light": {
+        "role": "primary",
+        "displayName": "Azul de acción al pasar el puntero (tema claro)",
+        "canonical": "#0860ca",
+        "tonalRamp": [
+          "#010e1d",
+          "#03234a",
+          "#053f84",
+          "#085dc4",
+          "#1d80f6",
+          "#62a6f9",
+          "#a7cdfc",
+          "#e6f1fe"
+        ]
+      },
+      "done-light": {
+        "role": "tertiary",
+        "displayName": "Morado sólido (tema claro)",
+        "canonical": "#8250df",
+        "tonalRamp": [
+          "#0c051a",
+          "#1e0c41",
+          "#371574",
+          "#5120ac",
+          "#7139db",
+          "#9c75e6",
+          "#c8b1f1",
+          "#f0e9fb"
+        ]
+      },
+      "on-solid-light": {
+        "role": "primary",
+        "displayName": "Texto sobre sólido (tema claro)",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0f0f0f",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#8a8a8a",
+          "#adadad",
+          "#d1d1d1",
+          "#f2f2f2"
+        ]
+      },
+      "link-light": {
+        "role": "secondary",
+        "displayName": "Azul enlace (tema claro)",
+        "canonical": "#0969da",
+        "tonalRamp": [
+          "#010e1d",
+          "#032349",
+          "#054084",
+          "#085ec4",
+          "#1e81f6",
+          "#62a7f9",
+          "#a7cefb",
+          "#e7f1fe"
+        ]
+      },
+      "open-light": {
+        "role": "tertiary",
+        "displayName": "Verde activo (tema claro)",
+        "canonical": "#1a7f37",
+        "tonalRamp": [
+          "#05190b",
+          "#0d401c",
+          "#177232",
+          "#23a949",
+          "#3cd769",
+          "#78e396",
+          "#b3efc4",
+          "#eafbef"
+        ]
+      },
+      "merged-light": {
+        "role": "tertiary",
+        "displayName": "Morado fusionado (tema claro)",
+        "canonical": "#8250df",
+        "tonalRamp": [
+          "#0c051a",
+          "#1e0c41",
+          "#371574",
+          "#5120ac",
+          "#7139db",
+          "#9c75e6",
+          "#c8b1f1",
+          "#f0e9fb"
+        ]
+      },
+      "wait-light": {
+        "role": "tertiary",
+        "displayName": "Ámbar pendiente (tema claro)",
+        "canonical": "#9a6700",
+        "tonalRamp": [
+          "#1f1400",
+          "#4c3300",
+          "#8a5c00",
+          "#cc8800",
+          "#ffb114",
+          "#ffc95c",
+          "#ffe1a3",
+          "#fff7e5"
+        ]
+      },
+      "danger-light": {
+        "role": "tertiary",
+        "displayName": "Rojo error (tema claro)",
+        "canonical": "#d1242f",
+        "tonalRamp": [
+          "#1a0406",
+          "#410b0f",
+          "#75141a",
+          "#ae1e27",
+          "#dd3741",
+          "#e7747b",
+          "#f2b1b5",
+          "#fbe9ea"
+        ]
+      },
+      "pink-light": {
+        "role": "tertiary",
+        "displayName": "Rosa (tema claro)",
+        "canonical": "#bf3989",
+        "tonalRamp": [
+          "#180711",
+          "#3b122a",
+          "#6a204c",
+          "#9d2f71",
+          "#c94a96",
+          "#d981b6",
+          "#eab8d6",
+          "#f9ebf4"
+        ]
+      },
+      "tab-light": {
+        "role": "secondary",
+        "displayName": "Naranja de pestaña (tema claro)",
+        "canonical": "#fd8c73",
+        "tonalRamp": [
+          "#1e0600",
+          "#4b0f01",
+          "#881a02",
+          "#c92703",
+          "#fc4118",
+          "#fd7b5e",
+          "#feb5a4",
+          "#ffeae6"
+        ]
+      },
+      "link-soft-light": {
+        "role": "secondary",
+        "displayName": "Azul suave (tema claro)",
+        "canonical": "#ddf4ff",
+        "tonalRamp": [
+          "#00151f",
+          "#00344c",
+          "#005d8a",
+          "#008acc",
+          "#14b3ff",
+          "#5ccaff",
+          "#a3e1ff",
+          "#e5f7ff"
+        ]
+      },
+      "open-soft-light": {
+        "role": "tertiary",
+        "displayName": "Verde suave (tema claro)",
+        "canonical": "#dafbe1",
+        "tonalRamp": [
+          "#031c08",
+          "#074515",
+          "#0d7c25",
+          "#14b837",
+          "#2be853",
+          "#6cef88",
+          "#acf6bc",
+          "#e8fdec"
+        ]
+      },
+      "merged-soft-light": {
+        "role": "tertiary",
+        "displayName": "Morado suave (tema claro)",
+        "canonical": "#fbefff",
+        "tonalRamp": [
+          "#17001f",
+          "#39004c",
+          "#67008a",
+          "#9900cc",
+          "#c414ff",
+          "#d65cff",
+          "#e8a3ff",
+          "#f9e5ff"
+        ]
+      },
+      "wait-soft-light": {
+        "role": "tertiary",
+        "displayName": "Ámbar suave (tema claro)",
+        "canonical": "#fff8c5",
+        "tonalRamp": [
+          "#1f1b00",
+          "#4c4300",
+          "#8a7900",
+          "#ccb300",
+          "#ffe314",
+          "#ffeb5c",
+          "#fff4a3",
+          "#fffce5"
+        ]
+      },
+      "danger-soft-light": {
+        "role": "tertiary",
+        "displayName": "Rojo suave (tema claro)",
+        "canonical": "#ffebe9",
+        "tonalRamp": [
+          "#1f0300",
+          "#4c0700",
+          "#8a0d00",
+          "#cc1300",
+          "#ff2a14",
+          "#ff6b5c",
+          "#ffaca3",
+          "#ffe8e5"
+        ]
+      },
+      "pink-soft-light": {
+        "role": "tertiary",
+        "displayName": "Rosa suave (tema claro)",
+        "canonical": "#ffeff7",
+        "tonalRamp": [
+          "#1f000f",
+          "#4c0026",
+          "#8a0045",
+          "#cc0066",
+          "#ff148a",
+          "#ff5cad",
+          "#ffa3d1",
+          "#ffe5f2"
+        ]
+      },
+      "selection-light": {
+        "role": "neutral",
+        "displayName": "Selección (tema claro)",
+        "canonical": "#b6d7ff",
+        "tonalRamp": [
+          "#000e1f",
+          "#00234c",
+          "#003e8a",
+          "#005ccc",
+          "#147eff",
+          "#5ca6ff",
+          "#a3cdff",
+          "#e5f1ff"
+        ]
+      },
+      "code-key-light": {
+        "role": "secondary",
+        "displayName": "Clave de JSON (tema claro)",
+        "canonical": "#116329",
+        "tonalRamp": [
+          "#041a0b",
+          "#0b411b",
+          "#147631",
+          "#1eae48",
+          "#37dd67",
+          "#74e795",
+          "#b1f2c4",
+          "#e9fbef"
+        ]
+      },
+      "code-string-light": {
+        "role": "secondary",
+        "displayName": "Cadena de JSON (tema claro)",
+        "canonical": "#0a3069",
+        "tonalRamp": [
+          "#030d1c",
+          "#072046",
+          "#0c397e",
+          "#1255ba",
+          "#2976eb",
+          "#6aa0f1",
+          "#abcaf7",
+          "#e8f0fd"
+        ]
+      },
+      "code-constant-light": {
+        "role": "secondary",
+        "displayName": "Constante de JSON (tema claro)",
+        "canonical": "#0550ae",
+        "tonalRamp": [
+          "#010e1e",
+          "#02224a",
+          "#043e86",
+          "#065bc6",
+          "#1b7df8",
+          "#60a5fa",
+          "#a6ccfc",
+          "#e6f1fe"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Solo el h1 público."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "h2 de la página pública."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3 de Acerca de mí y títulos del panel."
+      },
+      "title-sm": {
+        "displayName": "Title pequeño",
+        "purpose": "Empresas y proyectos en lista."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Presentación, Acerca de mí y contacto."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descripciones y tareas."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Botones, estados, navegación y campos."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Ayudas, errores y estado de traducción."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Fechas, variables y JSON."
+      }
+    },
+    "shadows": [
+      {
+        "name": "halo-nodo",
+        "value": "0 0 0 3px var(--bg)",
+        "purpose": "Recorta los nodos del grafo."
+      },
+      {
+        "name": "contorno-tirador",
+        "value": "0 0 0 1px var(--link)",
+        "purpose": "Perfila el control de fecha."
+      },
+      {
+        "name": "foco-campo",
+        "value": "inset 0 0 0 1px var(--link)",
+        "purpose": "Campo enfocado."
+      },
+      {
+        "name": "foco-campo-error",
+        "value": "inset 0 0 0 1px var(--danger)",
+        "purpose": "Campo con error enfocado."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entrada del grafo."
+      },
+      {
+        "name": "draw",
+        "value": "1.1s",
+        "purpose": "Dibujo del grafo, una sola vez."
+      },
+      {
+        "name": "control",
+        "value": "150ms",
+        "purpose": "Fondo, borde y color de controles."
+      },
+      {
+        "name": "branch-dim",
+        "value": "200ms",
+        "purpose": "Atenuación de ramas inactivas."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "40rem"
+      },
+      {
+        "name": "md",
+        "value": "48rem"
+      },
+      {
+        "name": "lg",
+        "value": "64rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón sólido",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "La acción principal de cada grupo: entrega o publica.",
+      "html": "<button type=\"button\" class=\"ds-btn-solid\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z\"/><path d=\"M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z\"/></svg>Descargar CV</button>",
+      "css": ".ds-btn-solid{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.5rem;padding:0 1rem;border:1px solid var(--go);border-radius:6px;background:var(--go);color:var(--on-solid);font-family:\"Geist Variable\",system-ui,sans-serif;font-size:.875rem;font-weight:500;white-space:nowrap;cursor:pointer;transition:background-color 150ms,border-color 150ms}.ds-btn-solid:hover:not(:disabled),.ds-btn-solid:active:not(:disabled){background:var(--go-hover);border-color:var(--go-hover)}.ds-btn-solid:disabled{color:var(--fg-3);cursor:not-allowed;background:var(--raised);border-color:var(--raised)}.ds-btn-solid:focus-visible{outline:2px solid var(--link);outline-offset:2px}"
+    },
+    {
+      "name": "Botón de contorno",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Acciones secundarias.",
+      "html": "<button type=\"button\" class=\"ds-btn\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25v-8.5C0 2.784.784 2 1.75 2ZM1.5 12.251c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V5.809L8.38 9.397a.75.75 0 0 1-.76 0L1.5 5.809v6.442Zm13-8.181v-.32a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25v.32L8 7.88Z\"/></svg>Escribirme</button>",
+      "css": ".ds-btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.5rem;padding:0 1rem;border:1px solid var(--edge);border-radius:6px;background:var(--surface);color:var(--fg);font-family:\"Geist Variable\",system-ui,sans-serif;font-size:.875rem;font-weight:500;white-space:nowrap;cursor:pointer;transition:background-color 150ms,border-color 150ms}.ds-btn:hover:not(:disabled),.ds-btn:active:not(:disabled){background:var(--hover);border-color:var(--edge-strong)}.ds-btn:disabled{color:var(--fg-3);cursor:not-allowed}.ds-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}"
+    },
+    {
+      "name": "Botón de icono",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "Tema, cierre de sesión y controles de lista.",
+      "html": "<button type=\"button\" class=\"ds-icon-btn\" aria-label=\"Cambiar tema\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0ZM3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8Zm13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8Zm-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13Zm3.536-1.464a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018l-1.06-1.06a.75.75 0 0 1 0-1.06Z\"/></svg></button>",
+      "css": ".ds-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;padding:0;border:0;border-radius:6px;background:transparent;color:var(--fg-2);cursor:pointer;transition:background-color 150ms,color 150ms}.ds-icon-btn:hover:not(:disabled),.ds-icon-btn:active:not(:disabled){background:var(--hover);color:var(--fg)}.ds-icon-btn:disabled{opacity:.35;cursor:not-allowed}.ds-icon-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}"
+    },
+    {
+      "name": "Enlace",
+      "kind": "custom",
+      "refersTo": "link",
+      "description": "Enlaces a sitio y repositorio.",
+      "html": "<a href=\"#\" class=\"ds-link\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z\"/></svg>Código</a>",
+      "css": ".ds-link{display:inline-flex;align-items:center;gap:.375rem;color:var(--link);font-family:\"Geist Variable\",system-ui,sans-serif;font-size:.875rem;font-weight:500;text-decoration:none;text-underline-offset:.2em;text-decoration-thickness:1px}.ds-link:hover,.ds-link:active{text-decoration-line:underline}.ds-link:focus-visible{outline:2px solid var(--link);outline-offset:2px}"
+    },
+    {
+      "name": "Etiqueta",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Habilidades, por tono de grupo; no es interactiva.",
+      "html": "<span class=\"ds-tag\">TypeScript</span>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;padding:.125rem .625rem;border:1px solid color-mix(in srgb,var(--link) 40%,transparent);border-radius:999px;background:var(--link-soft);color:var(--link);font-family:\"Geist Variable\",system-ui,sans-serif;font-size:.8125rem;font-weight:500;line-height:1.375rem}"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Campo de texto del panel, con su etiqueta.",
+      "html": "<div><label class=\"ds-label\" for=\"ds-f\">Empresa</label><input id=\"ds-f\" class=\"ds-field\" value=\"Freelance\"></div>",
+      "css": ".ds-label{display:block;margin-bottom:.375rem;color:var(--fg-2);font-family:\"Geist Variable\",system-ui,sans-serif;font-size:.875rem}.ds-field{box-sizing:border-box;width:100%;min-height:2.375rem;padding:.4375rem .75rem;background:var(--input);border:1px solid var(--edge-strong);border-radius:6px;color:var(--fg);font-family:\"Geist Variable\",system-ui,sans-serif;font-size:.875rem;line-height:1.5}.ds-field:hover{border-color:var(--fg-3)}.ds-field:focus,.ds-field:focus-visible{outline:none;border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}.ds-field[aria-invalid=\"true\"]{border-color:var(--danger)}.ds-field[aria-invalid=\"true\"]:focus{box-shadow:inset 0 0 0 1px var(--danger)}"
+    },
+    {
+      "name": "Menú del panel",
+      "kind": "nav",
+      "refersTo": "admin-nav-item",
+      "description": "Secciones del panel, con elemento actual y contador.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Secciones\"><a href=\"#\" class=\"ds-nav-item\">Perfil</a><a href=\"#\" class=\"ds-nav-item\" aria-current=\"true\">Experiencia<span class=\"ds-nav-badge\">2</span></a><a href=\"#\" class=\"ds-nav-item\">Proyectos</a></nav>",
+      "css": ".ds-nav{display:flex;flex-direction:column;gap:.25rem;width:12rem;font-family:\"Geist Variable\",system-ui,sans-serif;font-size:.875rem}.ds-nav-item{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.5rem .75rem;border-radius:6px;color:var(--fg-2);text-decoration:none;line-height:1.43;transition:background-color 150ms,color 150ms}.ds-nav-item:hover,.ds-nav-item:active{background:var(--hover);color:var(--fg)}.ds-nav-item[aria-current]{background:var(--link-soft);color:var(--fg);font-weight:500}.ds-nav-badge{padding:0 .4375rem;border-radius:999px;background:color-mix(in srgb,currentColor 15%,transparent);color:var(--wait);font-size:.75rem;font-variant-numeric:tabular-nums}.ds-nav-item:focus-visible{outline:2px solid var(--link);outline-offset:2px}"
+    },
+    {
+      "name": "Fila de experiencia",
+      "kind": "custom",
+      "description": "Fila con divisor: periodo y estado a la izquierda, contenido a la derecha.",
+      "html": "<div class=\"ds-row\"><div><p class=\"ds-row-date\">Jun 2022 – Presente</p><p class=\"ds-row-state\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M9.5 3.25a2.25 2.25 0 1 1 3 2.122V6A2.5 2.5 0 0 1 10 8.5H6a1 1 0 0 0-1 1v1.128a2.251 2.251 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.5 0v1.836A2.493 2.493 0 0 1 6 7h4a1 1 0 0 0 1-1v-.628A2.25 2.25 0 0 1 9.5 3.25Zm-6 0a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Zm8.25-.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5ZM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z\"/></svg>Activo</p></div><div><h3 class=\"ds-row-title\">Freelance</h3><p class=\"ds-row-meta\">Profesional Independiente · Jornada parcial</p></div></div>",
+      "css": ".ds-row{display:grid;grid-template-columns:12rem 1fr;gap:2rem;padding:2rem 0;border-block:1px solid var(--line);color:var(--fg);font-family:\"Geist Variable\",system-ui,sans-serif;}.ds-row-date{margin:0;color:var(--fg-2);font-family:\"Geist Mono Variable\",ui-monospace,monospace;font-size:.875rem;font-variant-numeric:tabular-nums}.ds-row-state{display:inline-flex;align-items:center;gap:.375rem;margin:.5rem 0 0;padding:.25rem .75rem;border-radius:999px;background:var(--go);color:var(--on-solid);font-size:.8125rem;font-weight:500;line-height:1.25rem}.ds-row-title{margin:0;font-size:1.25rem;font-weight:600;letter-spacing:-.025em}.ds-row-meta{margin:.25rem 0 0;color:var(--fg-2)}"
+    },
+    {
+      "name": "Grafo de ramas",
+      "kind": "custom",
+      "description": "Firma del sistema: puestos como ramas activas (verde) o fusionadas (morado). Muestra estática.",
+      "html": "<div class=\"ds-graph\"><svg viewBox=\"-8 0 416 150\" width=\"100%\" fill=\"none\" stroke-width=\"2\" role=\"img\" aria-label=\"Una rama finalizada y otra activa\"><path d=\"M0 140H400\" stroke=\"var(--act)\"/><path d=\"M20 140C48 113 20 86 48 86H172C200 86 172 113 200 140\" stroke=\"var(--merged)\"/><path d=\"M150 140C178 85 150 30 178 30H400\" stroke=\"var(--open)\"/><g stroke=\"var(--bg)\" stroke-width=\"3\"><circle cx=\"20\" cy=\"140\" r=\"6\" fill=\"var(--act)\"/><circle cx=\"150\" cy=\"140\" r=\"6\" fill=\"var(--act)\"/><circle cx=\"200\" cy=\"140\" r=\"6\" fill=\"var(--merged)\"/></g><circle cx=\"400\" cy=\"30\" r=\"4.5\" fill=\"var(--bg)\" stroke=\"var(--open)\"/></svg><a href=\"#\" class=\"ds-graph-label ds-graph-a\">Netsys S.A.S.</a><a href=\"#\" class=\"ds-graph-label ds-graph-b\">Freelance</a></div>",
+      "css": ".ds-graph{position:relative;width:416px;background:var(--bg)}.ds-graph svg{display:block;animation:ds-draw 1.1s cubic-bezier(.16,1,.3,1) both}.ds-graph-label{position:absolute;border-radius:4px;color:var(--fg);font-family:\"Geist Variable\",system-ui,sans-serif;font-size:.875rem;font-weight:500;line-height:1.25rem;text-decoration:none}.ds-graph-a{left:56px;top:59px}.ds-graph-b{left:186px;top:3px}.ds-graph-label:hover,.ds-graph-label:active{text-decoration:underline;text-underline-offset:.2em}@keyframes ds-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@media (prefers-reduced-motion:reduce){.ds-graph svg{animation:none}}.ds-graph-label:focus-visible{outline:2px solid var(--link);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El historial de ramas",
+    "overview": "La interfaz trata una trayectoria profesional como un repositorio: los puestos son ramas que se abren, conviven y se fusionan. De GitHub toma la paleta completa, los Octicons, las etiquetas, las pestañas y el grafo; de Vercel, la familia Geist, los titulares grandes y los divisores de 1 px. No es una terminal: no hay prompts, cursores parpadeantes ni texto corrido en monoespaciada.\n\nLos fondos son los neutros azulados de GitHub y sobre ellos el color trabaja: dice qué se puede pulsar, en qué estado está cada cosa y a qué categoría pertenece. El tema oscuro es el predeterminado y el claro redefine los mismos tokens, sin componentes propios.\n\nLa página pública respira, con titulares grandes y secciones amplias. El panel de administración usa el mismo vocabulario con más densidad: controles compactos, campos en dos columnas y una barra fija que siempre indica el siguiente paso. El CV en PDF tiene un diseño propio (`src/server/cv`) y queda fuera de este sistema.",
+    "keyCharacteristics": [
+      "Paleta de GitHub, con un papel fijo para cada color.",
+      "Listas separadas por líneas de 1 px en lugar de tarjetas.",
+      "Geist para leer; Geist Mono para fechas y datos técnicos.",
+      "Superficies planas, sin sombras de elevación.",
+      "El grafo de ramas como única pieza de lucimiento."
+    ],
+    "rules": [
+      {
+        "name": "The Color con Papel Rule",
+        "body": "Cada color tiene un solo papel: azul navega y edita, verde publica o está activo, morado está terminado, ámbar espera, rojo falla, naranja marca la pestaña actual. Las categorías (grupos de habilidades, tecnologías) sí pueden llevar color, siempre con su nombre escrito.",
+        "section": "colors"
+      },
+      {
+        "name": "The Estado con Palabra Rule",
+        "body": "Ningún estado depende solo del color: el verde y el morado van con icono y texto («Activo», «Finalizado») y los avisos del panel, con su mensaje.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dos Temas Rule",
+        "body": "Todo color sale de un token definido en ambos temas. La paleta de Tailwind está anulada (`--color-*: initial`), así que una clase como `text-blue-500` no genera nada.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono para Datos Rule",
+        "body": "Geist Mono solo aparece en fechas, años, nombres de variables y JSON. Nunca en titulares, botones ni párrafos.",
+        "section": "typography"
+      },
+      {
+        "name": "The Línea antes que Sombra Rule",
+        "body": "Para separar se usa un divisor de 1 px o un cambio de superficie. `box-shadow` solo dibuja contornos nítidos, nunca elevación difuminada.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Un Solo Sólido Rule",
+        "body": "Cada grupo de acciones tiene un único botón relleno. En el panel se desplaza con el flujo: «Traducir», en azul, mientras falten textos; «Guardar y publicar», en verde, después.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do usar los tokens de `src/styles/global.css` y definir cualquier color nuevo en los dos temas.",
+      "Do separar el contenido con divisores de 1 px (`line`) o alternando `bg` y `surface`.",
+      "Do acompañar cada color de estado con texto.",
+      "Do mantener un único botón sólido por grupo de acciones.",
+      "Do comprobar el contraste AA (4.5:1) de los textos de estado también sobre `hover` y `raised`, en ambos temas.",
+      "Do escribir los estilos en archivos y los scripts como módulos: la CSP bloquea los scripts y las etiquetas `<style>` en línea. Los atributos `style` sí están permitidos y sirven para posiciones calculadas, como las del grafo.",
+      "Do respetar `prefers-reduced-motion` en toda animación nueva."
+    ],
+    "donts": [
+      "Don't usar la metáfora de terminal: ni prompts, ni ventanas de consola, ni monoespaciada como texto general.",
+      "Don't dar a un color un segundo papel ni usarlo sin texto que diga lo mismo.",
+      "Don't convertir la trayectoria en una línea de tiempo de tarjetas ni el inicio en un hero partido con foto.",
+      "Don't añadir sombras difuminadas, degradados ni fondos de color a secciones enteras.",
+      "Don't repetir el grafo de ramas como adorno: representa fechas reales.",
+      "Don't aplicar este sistema al CV en PDF."
+    ]
+  }
+}

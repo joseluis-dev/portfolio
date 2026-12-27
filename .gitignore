@@ -1,24 +1,28 @@
 # build output
 dist/
-# generated types
 .astro/
 
 # dependencies
 node_modules/
 
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
+# contenido vivo (JSON y PDF generados)
+/data/
 
-
-# environment variables
+# environment
 .env
-.env.production
+.env.*
+!.env.example
 
-# macOS-specific files
+# logs
+*.log
+
+# temporales de desarrollo
+/.tmp/
+.impeccable/review/
+
+# macOS / IDE
 .DS_Store
-
-# jetbrains setting folder
 .idea/
+
+# encargos y entregas entre agentes
+/postbox/

@@ -1,0 +1,86 @@
+---
+import Base from "../layouts/Base.astro";
+import { CV_FILES, type Lang } from "../lib/content";
+import { homePath, ui } from "../lib/ui";
+import { config } from "../server/config";
+import { getSnapshot } from "../server/store";
+import { sized } from "../lib/career";
+import About from "./About.astro";
+import CareerGraph from "./CareerGraph.astro";
+import Contact from "./Contact.astro";
+import Experience from "./Experience.astro";
+import Header from "./Header.astro";
+import Icon from "./Icon.astro";
+import Projects from "./Projects.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const { content } = await getSnapshot();
+const { person } = content;
+const headline = person.headline[lang].split(/\s+[-–—|]\s+/);
+const title = `${person.name} | ${person.headline[lang]}`;
+const absolute = (path: string) => new URL(path, `${config.siteUrl}/`).href.replace(/\/$/, "");
+
+const personData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: person.fullName,
+  jobTitle: person.headline[lang],
+  email: `mailto:${person.email}`,
+  url: absolute("/"),
+  ...(person.photo && { image: person.photo }),
+  sameAs: content.links.map((link) => link.url),
+};
+---
+
+<Base title={title} description={content.intro[lang]} lang={lang}>
+  <Fragment slot="head">
+    <link rel="canonical" href={absolute(homePath(lang))} />
+    <link rel="alternate" hreflang="es" href={absolute("/")} />
+    <link rel="alternate" hreflang="en" href={absolute("/en")} />
+    <link rel="alternate" hreflang="x-default" href={absolute("/")} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={content.intro[lang]} />
+    <meta property="og:url" content={absolute(homePath(lang))} />
+    <meta property="og:locale" content={lang === "es" ? "es_EC" : "en_US"} />
+    {person.photo && <meta property="og:image" content={sized(person.photo, 640)} />}
+    {/* `<` se escapa para que ningún texto del JSON pueda cerrar la etiqueta. */}
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(personData).replaceAll("<", "\\u003c")} />
+  </Fragment>
+
+  <a href="#main" class="button button-solid fixed top-2 left-2 z-20 -translate-y-16 focus:translate-y-0">{t.skip}</a>
+  <Header content={content} lang={lang} />
+  <main id="main">
+    <div class="shell pt-12 pb-4 lg:pt-16" data-hero>
+      <h1 class="text-[clamp(2.125rem,4.3vw,3.75rem)] leading-[1.06] font-semibold tracking-[-0.04em]">
+        {person.name}
+        {headline.map((line, index) => <span class:list={["block", index ? "text-fg-3" : "text-link"]}>{line}</span>)}
+      </h1>
+      <div class="mt-8 mb-14 flex flex-wrap items-end justify-between gap-x-12 gap-y-7">
+        <p class="max-w-[62ch] text-lg leading-relaxed">{content.intro[lang]}</p>
+        <div class="flex flex-wrap gap-3">
+          <a href={`/${CV_FILES[lang]}`} download class="button button-solid" data-primary>
+            <Icon name="download" />{t.downloadCv}
+          </a>
+          <a href={`mailto:${person.email}`} class="button"><Icon name="email" />{t.write}</a>
+        </div>
+      </div>
+      {content.experience.length > 0 && <CareerGraph jobs={content.experience} lang={lang} />}
+    </div>
+    {content.experience.length > 0 && <Experience jobs={content.experience} lang={lang} />}
+    {content.projects.length > 0 && <Projects projects={content.projects} lang={lang} />}
+    <About content={content} lang={lang} />
+    <Contact content={content} lang={lang} />
+  </main>
+  <footer class="border-t border-line">
+    <p class="shell py-8 text-sm text-fg-3">© {new Date().getUTCFullYear()} {person.fullName}</p>
+  </footer>
+</Base>
+
+<script>
+  import "../scripts/site";
+</script>

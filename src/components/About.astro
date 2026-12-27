@@ -1,0 +1,99 @@
+---
+import { sized } from "../lib/career";
+import { pick, type Lang, type Portfolio } from "../lib/content";
+import { TONES } from "../lib/tech";
+import { ui } from "../lib/ui";
+
+interface Props {
+  content: Portfolio;
+  lang: Lang;
+}
+const { content, lang } = Astro.props;
+const { person, about, skills, education, interests } = content;
+const t = ui[lang];
+---
+
+<section id="about" class="border-t border-line">
+  <div class="shell py-20 lg:py-28">
+  <div class="grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-20">
+    <div>
+      <h2 class="mb-8 text-3xl font-semibold tracking-tight lg:text-4xl">{t.about}</h2>
+      <div class="max-w-[65ch] space-y-5 text-lg leading-relaxed">
+        {about.map((paragraph) => <p>{paragraph[lang]}</p>)}
+      </div>
+    </div>
+    {
+      person.photo && (
+        <img
+          src={sized(person.photo, 640)}
+          alt={`${t.photo} ${person.name}`}
+          width="640"
+          height="640"
+          loading="lazy"
+          decoding="async"
+          class="aspect-square w-full max-w-xs rounded-panel border border-edge object-cover lg:max-w-none"
+        />
+      )
+    }
+  </div>
+
+  {
+    skills.length > 0 && (
+      <>
+        <h3 class="mt-20 mb-6 text-2xl font-semibold tracking-tight">{t.skills}</h3>
+        <dl class="border-t border-line">
+          {skills.map((group, index) => (
+            <div class="border-b border-line py-5 md:grid md:grid-cols-[15rem_1fr] md:gap-8 lg:grid-cols-[20rem_1fr]">
+              <dt class="mb-2 text-fg-2 md:mb-0">{group.title[lang]}</dt>
+              <dd>
+                <ul class="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <li class="tag" data-tone={TONES[index % TONES.length]}>{pick(item, lang)}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </>
+    )
+  }
+
+  <div class="mt-20 grid gap-14 lg:grid-cols-[1fr_20rem] lg:gap-20">
+    {
+      education.length > 0 && (
+        <div>
+          <h3 class="mb-6 text-2xl font-semibold tracking-tight">{t.education}</h3>
+          <ul class="space-y-6">
+            {education.map((study) => (
+              <li>
+                <p class="font-medium">{study.institution}</p>
+                <p class="mt-1 text-fg-2">
+                  {study.degree[lang]}
+                </p>
+                {study.note[lang] && (
+                  <p class="mt-2">
+                    <span class="tag" data-tone="amber">{study.note[lang]}</span>
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+    {
+      interests.length > 0 && (
+        <div>
+          <h3 class="mb-6 text-2xl font-semibold tracking-tight">{t.interests}</h3>
+          <ul class="flex flex-wrap gap-2">
+            {interests.map((interest) => (
+              <li class="tag" data-tone="pink">{interest[lang]}</li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+  </div>
+</section>

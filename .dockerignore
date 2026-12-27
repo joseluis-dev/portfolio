@@ -1,0 +1,9 @@
+*
+!package.json
+!package-lock.json
+!astro.config.mjs
+!tsconfig.json
+!vitest.config.ts
+!src
+!public
+!test

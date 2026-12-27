@@ -1,0 +1,473 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+/* Paleta de GitHub. Cada color tiene un papel fijo: azul navega y edita, verde publica y está activo,
+   morado está terminado, ámbar espera, rojo falla y naranja marca la pestaña actual. */
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --surface: #151b23;
+  --hover: #1f2630;
+  --raised: #262c36;
+  --input: #010409;
+  --line: #2a313c;
+  --edge: #3d444d;
+  --edge-strong: #656c76;
+  --fg: #f0f6fc;
+  --fg-2: #9198a1;
+  --fg-3: #868e98;
+  --go: #238636;
+  --go-hover: #1d7a30;
+  --act: #1f6feb;
+  --act-hover: #1a60cf;
+  --done: #8957e5;
+  --on-solid: #ffffff;
+  --link: #4493f8;
+  --open: #3fb950;
+  --merged: #ab7df8;
+  --wait: #d29922;
+  --danger: #f85149;
+  --pink: #db61a2;
+  --tab: #f78166;
+  --link-soft: #121d2f;
+  --open-soft: #12261e;
+  --merged-soft: #211e35;
+  --wait-soft: #272115;
+  --danger-soft: #25171c;
+  --pink-soft: #251a26;
+  --selection: #1f4378;
+  --code-key: #7ee787;
+  --code-string: #a5d6ff;
+  --code-constant: #79c0ff;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --hover: #eff2f5;
+  --raised: #e6eaef;
+  --input: #ffffff;
+  --line: #dde3e9;
+  --edge: #d1d9e0;
+  --edge-strong: #818b98;
+  --fg: #1f2328;
+  --fg-2: #59636e;
+  --fg-3: #636c76;
+  --go: #1f883d;
+  --go-hover: #1a7f37;
+  --act: #0969da;
+  --act-hover: #0860ca;
+  --done: #8250df;
+  --on-solid: #ffffff;
+  --link: #0969da;
+  --open: #1a7f37;
+  --merged: #8250df;
+  --wait: #9a6700;
+  --danger: #d1242f;
+  --pink: #bf3989;
+  --tab: #fd8c73;
+  --link-soft: #ddf4ff;
+  --open-soft: #dafbe1;
+  --merged-soft: #fbefff;
+  --wait-soft: #fff8c5;
+  --danger-soft: #ffebe9;
+  --pink-soft: #ffeff7;
+  --selection: #b6d7ff;
+  --code-key: #116329;
+  --code-string: #0a3069;
+  --code-constant: #0550ae;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-hover: var(--hover);
+  --color-raised: var(--raised);
+  --color-input: var(--input);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-edge-strong: var(--edge-strong);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-go: var(--go);
+  --color-go-hover: var(--go-hover);
+  --color-act: var(--act);
+  --color-act-hover: var(--act-hover);
+  --color-done: var(--done);
+  --color-on-solid: var(--on-solid);
+  --color-link: var(--link);
+  --color-open: var(--open);
+  --color-merged: var(--merged);
+  --color-wait: var(--wait);
+  --color-danger: var(--danger);
+  --color-pink: var(--pink);
+  --color-tab: var(--tab);
+  --color-link-soft: var(--link-soft);
+  --color-open-soft: var(--open-soft);
+  --color-merged-soft: var(--merged-soft);
+  --color-wait-soft: var(--wait-soft);
+  --color-danger-soft: var(--danger-soft);
+  --color-pink-soft: var(--pink-soft);
+  --color-code-key: var(--code-key);
+  --color-code-string: var(--code-string);
+  --color-code-constant: var(--code-constant);
+
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+
+  --radius-control: 6px;
+  --radius-panel: 8px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    @media (width < 48rem) {
+      scroll-padding-top: 7.5rem;
+    }
+    scrollbar-color: var(--edge-strong) transparent;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--selection);
+  }
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@utility button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
+  color: var(--fg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color 150ms,
+    border-color 150ms;
+  background: var(--surface);
+  &:hover:not(:disabled) {
+    background: var(--hover);
+    border-color: var(--edge-strong);
+  }
+  &:disabled {
+    color: var(--fg-3);
+    cursor: not-allowed;
+  }
+}
+
+/* Verde: la acción que publica o entrega. Azul: el paso intermedio que toca antes. */
+@utility button-solid {
+  --fill: var(--go);
+  --fill-hover: var(--go-hover);
+  background: var(--fill);
+  border-color: transparent;
+  color: var(--on-solid);
+  &:hover:not(:disabled) {
+    background: var(--fill-hover);
+    border-color: transparent;
+  }
+  &:disabled {
+    background: var(--raised);
+    border-color: var(--raised);
+  }
+}
+
+@utility button-act {
+  --fill: var(--act);
+  --fill-hover: var(--act-hover);
+}
+
+/* Etiqueta de GitHub: fondo suave, borde y texto del mismo tono. */
+@utility tag {
+  --tone: var(--fg-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
+  border-radius: 999px;
+  color: var(--tone);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.375rem;
+  &[data-tone="blue"] {
+    --tone: var(--link);
+    background: var(--link-soft);
+  }
+  &[data-tone="purple"] {
+    --tone: var(--merged);
+    background: var(--merged-soft);
+  }
+  &[data-tone="green"] {
+    --tone: var(--open);
+    background: var(--open-soft);
+  }
+  &[data-tone="amber"] {
+    --tone: var(--wait);
+    background: var(--wait-soft);
+  }
+  &[data-tone="pink"] {
+    --tone: var(--pink);
+    background: var(--pink-soft);
+  }
+}
+
+/* Estado de una rama, como «Open» y «Merged» en GitHub. */
+@utility state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  color: var(--on-solid);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+@utility icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-control);
+  color: var(--fg-2);
+  transition: background-color 150ms, color 150ms;
+  &:hover:not(:disabled) {
+    background: var(--hover);
+    color: var(--fg);
+  }
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+}
+
+@utility link {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  &:hover {
+    text-decoration-line: underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Pestaña actual: el subrayado naranja de un repositorio, apoyado en el borde de la cabecera. */
+.tab {
+  position: relative;
+  &[aria-current]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0.375rem;
+    bottom: -0.625rem;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--tab);
+    @media (width < 48rem) {
+      bottom: -0.5rem;
+    }
+  }
+}
+
+/* Color de cada red. GitHub usa el del texto porque su marca es negra o blanca. */
+.network {
+  color: var(--fg);
+  &[data-network="linkedin"] {
+    color: #0a7ae0;
+  }
+  &[data-network="whatsapp"] {
+    color: #1da851;
+  }
+  &[data-network="telegram"] {
+    color: #2596d9;
+  }
+  &[data-network="facebook"] {
+    color: #1a7cf3;
+  }
+  &[data-network="email"] {
+    color: var(--danger);
+  }
+  &[data-network="web"] {
+    color: var(--link);
+  }
+}
+
+/* Formularios del panel de administración */
+@utility field {
+  display: block;
+  width: 100%;
+  min-height: 2.375rem;
+  padding: 0.4375rem 0.75rem;
+  background: var(--input);
+  border: 1px solid var(--edge-strong);
+  border-radius: var(--radius-control);
+  color: var(--fg);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  &::placeholder {
+    color: var(--fg-3);
+  }
+  &:hover:not(:disabled) {
+    border-color: var(--fg-3);
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--link);
+    box-shadow: inset 0 0 0 1px var(--link);
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--danger);
+    &:focus {
+      box-shadow: inset 0 0 0 1px var(--danger);
+    }
+  }
+}
+
+textarea.field {
+  field-sizing: content;
+  min-height: 4.25rem;
+  max-height: 28rem;
+  resize: vertical;
+}
+
+/* Contador del menú: el color dice el tipo de aviso y el título lo explica. */
+@utility counter {
+  margin-left: auto;
+  padding-inline: 0.4375rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  &:empty {
+    display: none;
+  }
+}
+
+/* Editor de JSON: un área de texto transparente sobre el mismo texto coloreado.
+   Las dos capas comparten celda y métricas, así que las líneas parten en el mismo sitio. */
+.code-editor {
+  display: grid;
+  background: var(--bg);
+  & > * {
+    grid-area: 1 / 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0.75rem 1rem 0.75rem 3.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    letter-spacing: 0;
+    tab-size: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  & > pre {
+    color: var(--fg);
+    counter-reset: line;
+    pointer-events: none;
+  }
+  & > textarea {
+    overflow: hidden;
+    resize: none;
+    border: 0;
+    background: none;
+    color: transparent;
+    caret-color: var(--fg);
+    outline: none;
+    &::selection {
+      background: color-mix(in srgb, var(--link) 35%, transparent);
+      color: transparent;
+    }
+  }
+  .code-line {
+    position: relative;
+    display: block;
+    min-height: 1.25rem;
+    counter-increment: line;
+    &::before {
+      content: counter(line);
+      position: absolute;
+      left: -3.75rem;
+      width: 2.75rem;
+      color: var(--fg-3);
+      text-align: right;
+    }
+    &[data-error] {
+      background: var(--danger-soft);
+      box-shadow: 0 0 0 100vmax var(--danger-soft);
+      clip-path: inset(0 -1rem 0 -3.75rem);
+      &::before {
+        color: var(--danger);
+        font-weight: 600;
+      }
+    }
+  }
+  .code-key {
+    color: var(--code-key);
+  }
+  .code-string {
+    color: var(--code-string);
+  }
+  .code-constant {
+    color: var(--code-constant);
+  }
+  .code-bad {
+    color: var(--danger);
+    text-decoration: underline wavy;
+  }
+}

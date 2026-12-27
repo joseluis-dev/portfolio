@@ -1,0 +1,69 @@
+name: image
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Un PR cancela su construcción anterior; en main cada commit tiene la suya y siempre publica.
+concurrency:
+  group: image-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: docker/setup-buildx-action@v4
+
+      - id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/${{ github.repository }}
+          flavor: latest=false
+          tags: type=sha
+
+      # Construir ya ejecuta la comprobación de tipos y los tests.
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: portfolio:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Arranca la imagen y espera a que esté sana
+        run: |
+          docker run -d --name smoke --read-only --tmpfs /tmp:size=16m \
+            --cap-drop ALL --security-opt no-new-privileges:true \
+            -e SITE_URL=http://localhost:4321 portfolio:test
+          for _ in $(seq 45); do
+            status=$(docker inspect -f '{{.State.Health.Status}}' smoke)
+            [ "$status" = healthy ] && exit 0
+            sleep 2
+          done
+          docker logs smoke
+          exit 1
+
+      - if: github.event_name == 'push'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - if: github.event_name == 'push'
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
