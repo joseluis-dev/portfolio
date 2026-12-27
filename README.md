@@ -79,6 +79,8 @@ cp .env.example .env     # rellena todas las variables
 docker compose up -d --build
 ```
 
+También se puede desplegar sin construir: cada fusión a `main` comprueba la imagen y la publica en `ghcr.io/joseluis-dev/portfolio`, con el commit como etiqueta (`sha-` y sus 7 primeros caracteres). No hay etiqueta `latest`, así que siempre se elige una versión concreta. La misma imagen sirve para cualquier dominio, porque `SITE_URL` se lee al arrancar.
+
 Si en vez del volumen montas una carpeta del servidor en `/data`, debe pertenecer al uid 1000.
 
 El contenedor escucha solo en `127.0.0.1:${PORT}`, así que necesita delante un proxy con HTTPS (Caddy, nginx, Cloudflare Tunnel…). `SITE_URL` debe ser exactamente la dirección pública: de ella dependen el acceso, las cookies y la comprobación de origen.
